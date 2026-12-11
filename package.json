@@ -1,0 +1,12 @@
+{
+  "name": "rega-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site for REGA Drivers & Bikers School (Lviv)",
+  "scripts": {
+    "images": "python3 scripts/images.py",
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 8080 --directory docs"
+  },
+  "engines": { "node": ">=18" }
+}

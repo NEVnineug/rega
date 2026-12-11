@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+.DS_Store
+# Original album photos (~42 MB). Optimised WebP versions live in docs/assets/img/albums.
+assets-src/albums/
