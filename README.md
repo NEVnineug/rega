@@ -45,7 +45,7 @@ npm run serve    # http://localhost:8080
 
 ## Публікація
 
-- **GitHub Pages:** Settings → Pages → Branch `main`, папка `/docs`. Для власного домену додайте `docs/CNAME` з `www.rega.lviv.ua`.
+- **GitHub Pages:** workflow `.github/workflows/static.yml` публікує папку `docs/` при кожному пуші (Settings → Pages → Source: GitHub Actions). Для власного домену додайте `docs/CNAME` з `www.rega.lviv.ua`.
 - **Будь-який хостинг:** скопіюйте вміст `docs/` у корінь сайту.
 - Якщо сайт відкривається з підпапки (наприклад, `https://user.github.io/rega/`), збирайте так: `SITE_BASE=/rega/ npm run build`. Інакше на сторінці 404 не підтягнуться стилі.
 
