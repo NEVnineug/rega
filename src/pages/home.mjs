@@ -68,8 +68,9 @@ export function home() {
   const promo = courseBySlug['start-level'].price.promo;
   const body = `
 <section class="hero" data-mbar-after>
-  <div class="container hero__grid">
-    <div>
+  <div class="hero__bg">${img('photos/drift', { alt: 'Автомобіль проходить вправу між конусами на тренувальному майданчику', sizes: '(min-width: 1024px) 74vw, 100vw', eager: true })}</div>
+  <div class="container hero__inner">
+    <div class="hero__content">
       <div class="hero__eyebrow">${tagbar(`${icon('steering', 'ico')} REGA · Drivers &amp; Bikers School`)}</div>
       <h1 class="hero__title">
         <span class="hero__kicker">Автошкола водійської майстерності у Львові</span>
@@ -80,22 +81,23 @@ export function home() {
         ${btn('Пробний урок — безкоштовно', { book: 'free_lesson', bookTitle: 'Запис на безкоштовний пробний урок', cls: 'btn--lg' })}
         ${btn('Підібрати курс', { href: '#path', cls: 'btn--lg btn--outline-light', icon: 'chevron' })}
       </div>
-      <dl class="hero__facts">
-        <div class="hero__fact"><dt class="sr-only">Автоспорт</dt><dd style="margin:0"><strong>з 2005</strong><span>команда — учасник чемпіонату України з авторалі</span></dd></div>
-        <div class="hero__fact"><dt class="sr-only">Точки старту</dt><dd style="margin:0"><strong>10</strong><span>точок старту практики по Львову</span></dd></div>
-        <div class="hero__fact"><dt class="sr-only">Автопарк</dt><dd style="margin:0"><strong>30</strong><span>авто й мотоциклів у навчальному парку</span></dd></div>
-        <div class="hero__fact"><dt class="sr-only">Майданчики</dt><dd style="margin:0"><strong>2</strong><span>власні закриті тренувальні майданчики</span></dd></div>
-      </dl>
+      <p class="hero__call">${icon('phone', 'ico')}<span>Або телефонуйте: <a href="${site.phones[0].href}">${site.phones[0].label}</a></span></p>
     </div>
-    <div class="hero__visual">
-      <span class="hero__stripe" aria-hidden="true"></span>
-      <div class="hero__photo">${img('photos/hero-instructor', { alt: 'Інструктор REGA та студентка під час заняття в автомобілі', sizes: '(min-width: 1024px) 46vw, 100vw', eager: true })}</div>
-      <div class="hero__badge"><strong>0 грн</strong>Пробний урок: визначимо ваш рівень і складемо програму</div>
+    <div class="hero__aside">
+      <div class="hero__stamp"><strong>0&nbsp;грн</strong><span>пробний урок: визначимо рівень і&nbsp;складемо програму</span></div>
       <blockquote class="hero__quote">
         <p>«${esc(reviews[0].quote)}»</p>
-        <footer>${icon('quote', 'ico')}<span><strong style="color:var(--text)">${esc(reviews[0].name)}</strong> · ${esc(reviews[0].course)}</span></footer>
+        <footer>${icon('quote', 'ico')}<span><strong>${esc(reviews[0].name)}</strong> · ${esc(reviews[0].course)}</span></footer>
       </blockquote>
     </div>
+  </div>
+  <div class="hero__bar">
+    <dl class="container hero__facts">
+      <div class="hero__fact"><dt class="sr-only">Автоспорт</dt><dd><strong>з 2005</strong><span>команда — учасник чемпіонату України з авторалі</span></dd></div>
+      <div class="hero__fact"><dt class="sr-only">Точки старту</dt><dd><strong>10</strong><span>точок старту практики по Львову</span></dd></div>
+      <div class="hero__fact"><dt class="sr-only">Автопарк</dt><dd><strong>30</strong><span>авто й мотоциклів у навчальному парку</span></dd></div>
+      <div class="hero__fact"><dt class="sr-only">Майданчики</dt><dd><strong>2</strong><span>власні закриті тренувальні майданчики</span></dd></div>
+    </dl>
   </div>
 </section>
 
@@ -208,7 +210,7 @@ ${ctaBand()}
     desc: 'Автошкола REGA у Львові: категорія B (теорія + 40 год практики), курси для водіїв з правами, контраварійна підготовка, мотошкола. Власні майданчики, 10 точок старту. Безкоштовний пробний урок — 098 444 12 40.',
     canonical: '',
     body,
-    preload: [`<link rel="preload" as="image" href="${imgSrc('photos/hero-instructor', 1100)}" type="image/webp">`],
+    preload: [`<link rel="preload" as="image" href="${imgSrc('photos/drift', 1800)}" type="image/webp">`],
     jsonld: [schoolLd(), faqLd()],
   });
 }

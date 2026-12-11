@@ -22,6 +22,8 @@ WIDTHS = {
     "photos": [640, 1100, 1800],
     "albums": [480, 1280],
 }
+# Larger variants for full-bleed images
+EXTRA_WIDTHS = {"photos/drift": [640, 1100, 1800, 2400]}
 QUALITY = 74
 
 
@@ -59,7 +61,7 @@ def main():
             if src.suffix.lower() not in (".jpg", ".jpeg", ".png"):
                 continue
             rel = str(src.relative_to(SRC).with_suffix("")).replace(os.sep, "/")
-            save_variants(src, rel, widths, manifest)
+            save_variants(src, rel, EXTRA_WIDTHS.get(rel, widths), manifest)
 
     # brand
     logo = Image.open(SRC / "brand" / "logo.png").convert("RGBA")
